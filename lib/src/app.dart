@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'screens/amount_input_screen.dart';
-import 'screens/calender_screen.dart';
+import 'screens/calendar_screen.dart';
 import 'screens/graph_screen.dart';
 import 'screens/statistics_screen.dart';
 import 'screens/setting_screen.dart';
@@ -16,7 +16,7 @@ class SubcategoryHouseholdAccounts extends StatefulWidget {
 class _SubcategoryHouseholdAccountsState extends State<SubcategoryHouseholdAccounts> {
   static const _screens = [
     AmountInputScreen(),
-    CalenderScreen(),
+    CalendarScreen(),
     GraphScreen(),
     StatisticsScreen(),
     SettingScreen()

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class CalenderScreen extends StatelessWidget {
-  const CalenderScreen({super.key});
+class CalendarScreen extends StatelessWidget {
+  const CalendarScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

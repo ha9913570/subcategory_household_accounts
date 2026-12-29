@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:subcategory_household_accounts/src/app.dart';
 import 'package:subcategory_household_accounts/src/screens/amount_input_screen.dart';
-import 'package:subcategory_household_accounts/src/screens/calender_screen.dart';
+import 'package:subcategory_household_accounts/src/screens/calendar_screen.dart';
 import 'package:subcategory_household_accounts/src/screens/graph_screen.dart';
 import 'package:subcategory_household_accounts/src/screens/setting_screen.dart';
 import 'package:subcategory_household_accounts/src/screens/statistics_screen.dart';
@@ -35,7 +35,7 @@ void main() {
 
       expect(currentIndex(tester), 0);
       expect(find.byType(AmountInputScreen), findsOneWidget);
-      expect(find.byType(CalenderScreen), findsNothing);
+      expect(find.byType(CalendarScreen), findsNothing);
       expect(find.byType(GraphScreen), findsNothing);
       expect(find.byType(StatisticsScreen), findsNothing);
       expect(find.byType(SettingScreen), findsNothing);
@@ -45,7 +45,7 @@ void main() {
       await pumpApp(tester);
 
       final cases = <(int index, String label, Type screenType)>[
-        (1, 'カレンダー', CalenderScreen),
+        (1, 'カレンダー', CalendarScreen),
         (2, 'グラフ', GraphScreen),
         (3, '統計', StatisticsScreen),
         (4, '設定', SettingScreen),
