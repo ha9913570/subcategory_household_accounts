@@ -1,17 +1,37 @@
-# subcategory_household_accounts
+# サブカテゴリ式家計簿
 
-A new Flutter project.
+## 概要
 
-## Getting Started
+このアプリは2段階のカテゴリに分けてデータを登録できる家計簿です。  
+大カテゴリとして支出・収入があり、その中の中カテゴリ・小カテゴリを登録することで細かく分類できます。  
+データはすべて端末内に保存し、外部に一切送信しません。また、端末内のデータをエクスポートして引き継ぎが可能です。  
+広告表示、課金機能は一切ありません。
 
-This project is a starting point for a Flutter application.
+## カテゴリ例
+- 支出
+  - 食費
+    - 外食
+    - 自炊
+    - お菓子
+    - お酒
+  - 医療費
+    - 診察代
+    - 薬代
+  - 娯楽
+    - 映画
+    - 推し活
+  - サブスク
+    - YouTube Premium
+    - Netflix
+- 収入
+  - 給料
+    - 賞与
+    - 通勤手当
+  - 投資
+    - 売却益
+    - 配当金
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 技術スタック
+- Flutter
+- Dart
+- SQLite
