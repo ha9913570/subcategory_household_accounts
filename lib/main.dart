@@ -14,6 +14,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.blue),
+        scaffoldBackgroundColor: Colors.white,
+        tabBarTheme: TabBarThemeData(
+          indicatorSize: TabBarIndicatorSize.tab,
+          labelColor: Colors.blue,
+          unselectedLabelColor: Colors.grey,
+        )
       ),
       home: const SubcategoryHouseholdAccounts(),
     );
