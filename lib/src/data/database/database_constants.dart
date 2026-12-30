@@ -59,7 +59,4 @@ abstract final class DefaultCategoryIds {
 abstract final class AppSettingKeys {
   /// 初期金額(残高の開始値・円単位の整数文字列)
   static const String initialBalance = 'initial_balance';
-
-  /// カラーテーマ('system' / 'light' / 'dark' 等)
-  static const String colorTheme = 'color_theme';
 }

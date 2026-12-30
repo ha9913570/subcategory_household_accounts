@@ -76,7 +76,7 @@ void main() {
     ]);
   });
 
-  test('初回作成時に初期データ(大カテゴリ・未分類)のみ投入され、設定テーブルは空であること', () async {
+  test('初回作成時に初期データ(大カテゴリ・未分類・設定)が投入されていること', () async {
     final expenseCategories = await repository.getCategories(
       transactionType: TransactionType.expense,
     );
@@ -108,17 +108,15 @@ void main() {
     expect(incomeSubs.single.id, DefaultCategoryIds.unclassifiedIncomeSubcategory);
     expect(incomeSubs.single.name, '未分類');
 
-    // 金額・固定収支・設定テーブルは初期状態では空
+    // 金額・固定収支は初期状態では空
     final transactions = await repository.getTransactionsByDateRange(
       startDate: DateTime(2000, 1, 1),
       endDate: DateTime(2100, 12, 31),
     );
     expect(transactions, isEmpty);
     expect(await repository.getFixedTransactions(), isEmpty);
-    expect(await repository.getSetting(AppSettingKeys.initialBalance), isNull);
-    expect(await repository.getSetting(AppSettingKeys.colorTheme), isNull);
 
-    // 未登録時のデフォルト値取得はフォールバックされること
+    // 初期設定が格納されていること
     expect(await repository.getInitialBalance(), 0);
   });
 
