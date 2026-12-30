@@ -278,7 +278,7 @@ class DatabaseHelper {
     // 4. 設定テーブルに初期設定を追加
     batch.insert(DatabaseConstants.tableAppSettings, {
       DatabaseConstants.colKey: AppSettingKeys.initialBalance,
-      DatabaseConstants.colValue: 0,
+      DatabaseConstants.colValue: '0',
     });
 
     await batch.commit(noResult: true);
