@@ -329,11 +329,14 @@ DB 初回作成時 (`_onCreate`) に投入されるデータは以下の通り�
 | 1 | 未分類 | 1 | menu | NULL |
 | 2 | 未分類 | 2 | menu | NULL |
 
+### `app_setting`
+| key | value |
+|---:|---|
+| initial_balance | 0 |
+
 ### 初期状態で空のテーブル
 - `transactions`: 空
 - `fixed_transactions`: 空
-- `app_settings`: 空 (未登録キーを読み込んだ場合はアプリ側でデフォルト値へフォールバック。例: `getInitialBalance()` は `0` を返却)
-
 ---
 
 ## 6. モデル・データ表現の設計ポイント
