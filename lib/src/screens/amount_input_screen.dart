@@ -74,7 +74,6 @@ class _AmountInputScreenState extends State<AmountInputScreen> with SingleTicker
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
         title: TabBar(
           controller: _tabController,
           indicatorColor: Colors.blue,

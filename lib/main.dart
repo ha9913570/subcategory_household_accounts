@@ -14,12 +14,25 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.blue),
-        scaffoldBackgroundColor: Colors.white,
-        tabBarTheme: TabBarThemeData(
+        // 背景を薄いグレーにし、カードやバー(白)とのコントラストで領域を区切る
+        scaffoldBackgroundColor: const Color(0xFFF5F6F8),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          // スクロール時に Material 3 の色味(surfaceTint)が被ってグレー化しないようにする
+          surfaceTintColor: Colors.transparent,
+        ),
+        bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+          backgroundColor: Colors.white,
+        ),
+        cardTheme: const CardThemeData(
+          color: Colors.white,
+          surfaceTintColor: Colors.transparent,
+        ),
+        tabBarTheme: const TabBarThemeData(
           indicatorSize: TabBarIndicatorSize.tab,
           labelColor: Colors.blue,
           unselectedLabelColor: Colors.grey,
-        )
+        ),
       ),
       home: const SubcategoryHouseholdAccounts(),
     );
