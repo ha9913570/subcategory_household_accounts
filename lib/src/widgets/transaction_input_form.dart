@@ -147,6 +147,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
             children: [
               SizedBox(width: 20,),
               IconButton(
+                key: Key('select_previous_day_button'),
                 icon: Icon(Icons.navigate_before),
                 onPressed: () {
                   setState(() {
@@ -156,6 +157,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
               ),
               Spacer(),
               ElevatedButton(
+                key: Key('show_date_picker_button'),
                 onPressed: () {
                   _showDatePicker(context);
                 },
@@ -163,6 +165,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
               ),
               Spacer(),
               IconButton(
+                key: Key('select_next_day_button'),
                 icon: Icon(Icons.navigate_next),
                 onPressed: () {
                   setState(() {
