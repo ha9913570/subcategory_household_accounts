@@ -39,10 +39,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
   late int _selectedCategoryId;
   int? _selectedSubcategoryId;
 
-  int _selectedYear = DateTime.now().year;
-  int _selectedMonth = DateTime.now().month;
-  int _selectedDay = DateTime.now().day;
-  int _dayIndex = 0;
+  DateTime _selectedDate = DateTime.now();
 
   @override
   void initState() {
@@ -118,14 +115,6 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
     });
   }
 
-  // 選択された日付を_dayIndexを加算した値に更新する
-  void updateSelectedDate() {
-    DateTime now = DateTime.now();
-    DateTime selectedDate = now.add(Duration(days: _dayIndex));
-    _selectedYear = selectedDate.year;
-    _selectedMonth = selectedDate.month;
-    _selectedDay = selectedDate.day;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -137,6 +126,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: 10,),
+          // 日付選択ウィジェット
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -144,9 +134,8 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
               IconButton(
                 icon: Icon(Icons.navigate_before),
                 onPressed: () {
-                  _dayIndex--;
                   setState(() {
-                    updateSelectedDate();
+                    _selectedDate = _selectedDate.subtract(const Duration(days: 1));
                   });
                 },
               ),
@@ -155,15 +144,14 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
                 onPressed: () {
                   // TODO: 日付選択ビューを実装する
                 },
-                child: Text('$_selectedYear年 $_selectedMonth月 $_selectedDay日'),
+                child: Text('${_selectedDate.year}年 ${_selectedDate.month}月 ${_selectedDate.day}日'),
               ),
               Spacer(),
               IconButton(
                 icon: Icon(Icons.navigate_next),
                 onPressed: () {
-                  _dayIndex++;
                   setState(() {
-                    updateSelectedDate();
+                    _selectedDate = _selectedDate.add(const Duration(days: 1));
                   });
                 },
               ),
