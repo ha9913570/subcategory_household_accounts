@@ -115,6 +115,21 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
     });
   }
 
+  /// 日付を選択するdatePickerを表示する
+  Future<void> _showDatePicker(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate,
+      firstDate: DateTime(2020),
+      lastDate: DateTime.now().add(const Duration(days: 365)),
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedDate = picked;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -142,7 +157,7 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
               Spacer(),
               ElevatedButton(
                 onPressed: () {
-                  // TODO: 日付選択ビューを実装する
+                  _showDatePicker(context);
                 },
                 child: Text('${_selectedDate.year}年 ${_selectedDate.month}月 ${_selectedDate.day}日'),
               ),
