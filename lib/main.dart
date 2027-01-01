@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'src/app.dart';
 
@@ -34,6 +35,14 @@ class MyApp extends StatelessWidget {
           unselectedLabelColor: Colors.grey,
         ),
       ),
+      localizationsDelegates: [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: [
+        const Locale('en'),
+        const Locale('ja'),
+      ],
       home: const SubcategoryHouseholdAccounts(),
     );
   }
