@@ -131,6 +131,12 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
     }
   }
 
+  /// DateTimeから曜日の文字列を得る関数
+  String _getWeekdayStr(DateTime date) {
+    final List<String> weekdays = ['月', '火', '水', '木', '金', '土', '日'];
+    return weekdays[_selectedDate.weekday - 1];
+  }
+
   @override
   Widget build(BuildContext context) {
     final modeLabel = widget.isEditMode ? '編集' : '新規登録';
@@ -161,7 +167,9 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
                 onPressed: () {
                   _showDatePicker(context);
                 },
-                child: Text('${_selectedDate.year}年 ${_selectedDate.month}月 ${_selectedDate.day}日'),
+                child: Text(
+                  '${_selectedDate.year}年 ${_selectedDate.month}月 ${_selectedDate.day}日 (${_getWeekdayStr(_selectedDate)})'
+                ),
               ),
               Spacer(),
               IconButton(

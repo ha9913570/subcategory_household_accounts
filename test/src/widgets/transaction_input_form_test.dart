@@ -29,7 +29,8 @@ void main() {
 
   // DateTimeを日本語用のフォーマットに変換する関数
   String formatDateTime(DateTime date) {
-    return '${date.year}年 ${date.month}月 ${date.day}日';
+    final List<String> weekdays = ['月', '火', '水', '木', '金', '土', '日'];
+    return '${date.year}年 ${date.month}月 ${date.day}日 (${weekdays[date.weekday - 1]})';
   }
 
   group('日付選択が正しくできる', () {
