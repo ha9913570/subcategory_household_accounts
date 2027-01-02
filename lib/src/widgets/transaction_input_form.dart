@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../data/data.dart';
 
@@ -185,6 +186,32 @@ class _TransactionInputFormState extends State<TransactionInputForm> {
             ],
           ),
           Divider(),
+          // 金額入力欄
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(width: 15,),
+              Text('金額'),
+              SizedBox(width: 20,),
+              Expanded(
+                child: TextFormField(
+                  textAlign: TextAlign.right,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly
+                  ],
+                  decoration: InputDecoration(
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    hintText: '0',
+                    hintStyle: TextStyle(color: Colors.grey),
+                  ),
+                ),
+              ),
+              SizedBox(width: 15,),
+            ],
+          ),
           Spacer(),
           Text('${widget.transactionType.label}（$modeLabel）'),
           Text('中カテゴリID: $_selectedCategoryId'),
